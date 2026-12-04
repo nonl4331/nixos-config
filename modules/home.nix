@@ -1,11 +1,13 @@
 { config, inputs, pkgs, ... }:
 {
   imports = [ inputs.umbriel.homeModules.default inputs.noctalia.homeModules.default ];
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
   home.packages = with pkgs; [
     acpi
     bitwarden-desktop
     btop
+    cachix
+    clang
     fastfetch
     firefox
     mpv
@@ -13,10 +15,15 @@
     powertop
     libqalculate
     ripgrep
+    rustup
     vesktop
     zotero
     zsh
   ];
+  home.sessionVariables = {
+    RUSTUP_HOME = "${config.xdg.dataHome}/rustup";
+    CARGO_HOME = "${config.xdg.dataHome}/cargo";
+  };
   programs.kitty = {
     enable = true;
     settings.confirm_os_window_close = 0;
