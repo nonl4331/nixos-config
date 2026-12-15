@@ -8,8 +8,9 @@
     };
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    hermes-agent.url = "github:NousResearch/hermes-agent";
   };
-  outputs = inputs@{ self, nixpkgs, home-manager, umbriel, noctalia, ... }: {
+  outputs = inputs@{ self, nixpkgs, home-manager, umbriel, noctalia, hermes-agent, ... }: {
     nixosConfigurations.fern = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [ 
@@ -23,6 +24,7 @@
 	  home-manager.useUserPackages = true;
 	  home-manager.backupFileExtension = "home-manager-backup";
 	  home-manager.extraSpecialArgs = { inherit inputs; };
+	  home-manager.sharedModules = [ hermes-agent.homeManagerModules.default ];
 	  home-manager.users.nick = import ./modules/home.nix;
         }
       ];

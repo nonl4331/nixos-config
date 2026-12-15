@@ -29,7 +29,17 @@
   };
   programs.kitty = {
     enable = true;
-    settings.confirm_os_window_close = 0;
+    settings = {
+      confirm_os_window_close = 0;
+      enable_audio_bell = false;
+      visual_bell_duration = 0;
+      window_alert_on_bell = false;
+      bell_on_tab = "no";
+    };
+  };
+  programs.hermes-agent = {
+    enable = true;
+    desktop.enable = true;
   };
   programs.zsh = {
     enable = true;
