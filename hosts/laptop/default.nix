@@ -33,6 +33,7 @@
   networking.networkmanager.enable = true;
 
   programs.nix-ld.enable = true;
+  programs.steam.enable = true;
   nix.settings = {
     extra-substituters = [ "https://cachix.org" "https://noctalia.cachix.org" ];
     extra-trusted-public-keys = [ "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4=" ];
@@ -81,6 +82,7 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+  services.resolved.enable = true;
 
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;

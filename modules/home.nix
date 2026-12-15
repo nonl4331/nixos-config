@@ -8,12 +8,15 @@
     btop
     cachix
     clang
+    claude-code
     fastfetch
     firefox
     mpv
     networkmanagerapplet
+    parted
     powertop
     libqalculate
+    tailscale
     ripgrep
     rustup
     vesktop
@@ -39,6 +42,11 @@
   programs.umbriel = {
     enable = true;
     settings = {
+      output = {
+        HDMI-A-1 = {
+	  scale = 2;
+	};
+      };
       general = {
 	xwayland = true;
 	xwayland_native_resolution = true;
