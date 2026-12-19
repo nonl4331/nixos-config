@@ -1,4 +1,9 @@
-{ config, inputs, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 {
   imports = [ inputs.noctalia.homeModules.default ];
   home.stateVersion = "26.11";
@@ -10,14 +15,18 @@
     cachix
     clang
     claude-code
+	emmylua-ls
     fastfetch
     firefox
     mpv
     networkmanagerapplet
+    nixd
+    nixfmt
     parted
     powertop
     libqalculate
     tailscale
+    tree-sitter
     typst
     ripgrep
     rustup
@@ -54,31 +63,32 @@
     defaultEditor = true;
   };
   xdg.configFile."niri/config.kdl".source = ./niri/config.kdl;
+  xdg.configFile."nvim/init.lua".source = ./nvim/init.lua;
   programs.noctalia = {
     enable = true;
     settings = {
       theme = {
         mode = "light";
-	builtin = "Catppuccin";
+        builtin = "Catppuccin";
       };
       wallpaper = {
         enabled = true;
         directory = "${config.xdg.userDirs.pictures}/wallpaper";
-	automation.enabled = true;
+        automation.enabled = true;
       };
       shell = {
         corner_radius_scale = 0.0;
       };
       bar.default = {
         thickness = 24;
-	radius = 0;
+        radius = 0;
       };
       widget.battery = {
         show_label = true;
-	type = "battery";
-	label_content = "percent";
-	device = "auto";
-	display_mode = "graphic";
+        type = "battery";
+        label_content = "percent";
+        device = "auto";
+        display_mode = "graphic";
       };
     };
   };
@@ -89,6 +99,6 @@
     download = "${config.home.homeDirectory}/downloads";
     pictures = "${config.home.homeDirectory}/images";
     videos = "${config.home.homeDirectory}/videos";
-    extraConfig.XDG_PROJECTS_DIR= "${config.home.homeDirectory}/projects";
+    extraConfig.XDG_PROJECTS_DIR = "${config.home.homeDirectory}/projects";
   };
 }
