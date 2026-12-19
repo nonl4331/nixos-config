@@ -6,7 +6,6 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     hermes-agent.url = "github:NousResearch/hermes-agent";
     antigravity-nix = {
@@ -14,13 +13,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = inputs@{ self, nixpkgs, home-manager, umbriel, noctalia, hermes-agent, ... }: {
+  outputs = inputs@{ self, nixpkgs, home-manager, noctalia, hermes-agent, ... }: {
     nixosConfigurations.fern = nixpkgs.lib.nixosSystem {
       specialArgs = { inherit inputs; };
       modules = [ 
         ./hosts/laptop/default.nix
 
-	umbriel.nixosModules.default
 	noctalia.nixosModules.default
 
         home-manager.nixosModules.home-manager {
