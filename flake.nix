@@ -9,6 +9,10 @@
     umbriel.url = "github:noctalia-dev/umbriel/cachix";
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
     hermes-agent.url = "github:NousResearch/hermes-agent";
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = inputs@{ self, nixpkgs, home-manager, umbriel, noctalia, hermes-agent, ... }: {
     nixosConfigurations.fern = nixpkgs.lib.nixosSystem {

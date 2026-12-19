@@ -4,6 +4,7 @@
   home.stateVersion = "26.11";
   home.packages = with pkgs; [
     acpi
+    inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli
     bitwarden-desktop
     btop
     cachix
@@ -17,9 +18,12 @@
     powertop
     libqalculate
     tailscale
+    typst
     ripgrep
     rustup
     vesktop
+    zathura
+    zellij
     zotero
     zsh
   ];
